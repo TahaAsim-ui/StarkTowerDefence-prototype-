@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stark Tower Defense</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="city-frame" aria-label="Stark Tower city defense">
+        <canvas id="game" width="1050" height="660"></canvas>
+
+        <div class="hud-strip" aria-label="Game stats">
+          <span>Wave <strong id="waveText">0/5</strong></span>
+          <span>Credits <strong id="creditsText">0</strong></span>
+          <span>Tower <strong id="livesText">100</strong></span>
+          <span>Status <strong id="statusText">Ready</strong></span>
+        </div>
+
+        <div id="message" class="message" aria-live="polite"></div>
+      </section>
+
+      <aside class="command-panel" aria-label="Hero command panel">
+        <div class="boss-window">
+          <canvas id="bossIcon" width="96" height="76"></canvas>
+          <div>
+            <span>Next Boss</span>
+            <strong id="bossName">Mole Man</strong>
+          </div>
+        </div>
+
+        <div class="hero-portrait">
+          <canvas id="heroIcon" width="164" height="126"></canvas>
+        </div>
+
+        <h1 id="selectedName">Iron Man</h1>
+        <p id="selectedRole">Repulsor turret</p>
+
+        <div class="bars" aria-label="Selected hero stats">
+          <label>Speed <span><i id="speedBar"></i></span></label>
+          <label>Range <span><i id="rangeBar"></i></span></label>
+          <label>Damage <span><i id="damageBar"></i></span></label>
+        </div>
+
+        <div class="cost-row">Cost: <strong id="costText">80</strong></div>
+
+        <div id="heroList" class="hero-list" aria-label="Playable defenders"></div>
+
+        <button id="startWaveBtn" type="button">Start Wave</button>
+        <button id="upgradeBtn" type="button" disabled>Upgrade Selected</button>
+        <button id="sellBtn" type="button" disabled>Sell Selected</button>
+        <button id="restartBtn" type="button">Restart</button>
+
+        <div class="intel">
+          <h2>Boss Track</h2>
+          <div id="bossTrack"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
